@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:products_app/ProductsPage.dart';
+import '../products_page.dart';
+import '../database_provider.dart';
+import 'package:provider/provider.dart';
+
+import 'details_page.dart';
 //import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-Future main() async {
+void main() {
   // if (Platform.isWindows || Platform.isLinux) {
   //   // Initialize FFI
   //   sqfliteFfiInit();
@@ -17,6 +21,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Productspage(), debugShowCheckedModeBanner: false);
+    return ChangeNotifierProvider(
+      create: (context) => DatabaseProvider.instance,
+      builder: (context, child) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        routes: {
+          '/': (context) => ProductsPage(),
+          '/details': (context) => DetailsPage(),
+        },
+      ),
+    );
   }
 }
